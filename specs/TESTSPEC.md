@@ -188,6 +188,16 @@ The fixture snapshot may update when the file intentionally changes, but the upd
 
 Assert that `content/assets/images` currently supplies `bat.svg`, `can.svg`, `cap.svg`, `cat.svg`, `man.svg`, `map.svg`, `mat.svg`, and `pan.svg`, and that missing files for `nat`, `nap`, `pat`, `pam`, `bam`, and `ban` are not treated as present.
 
+### T-CONT-019 - Development selected-set preview
+
+With preview configuration selecting Set 001 with one configured trial:
+
+- unrelated missing sets do not block the development preview;
+- the selected set remains required and is still fully validated;
+- an invalid array size, missing target, duplicate, or missing media in the selected set still blocks;
+- the preview sequence contains only the configured pass/set;
+- the production parser remains strict and still reports incomplete sets.
+
 ## 6. Progression tests
 
 ### T-PROG-001 - Easy choice counts

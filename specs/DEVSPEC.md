@@ -363,7 +363,32 @@ Only the reducer may transition from `awaiting-choice` to `feedback`. A second c
 
 Accepted language identifiers shall be lower-case, hyphen-safe path segments. The MVP build supports `english` only and fails clearly for another language.
 
-### 7.2 Vite
+### 7.2 Development preview configuration
+
+Production builds always use strict MVP validation. A Vite development build may opt into a selected-set preview through `.env.development`:
+
+```dotenv
+VITE_CONTENT_PREVIEW=true
+VITE_PREVIEW_SETS=001
+VITE_PREVIEW_TRIALS_PER_SET=1
+VITE_PREVIEW_PASSES=easy
+VITE_PREVIEW_EASY_CHOICES=2
+VITE_PREVIEW_EXTENDED_CHOICES=4
+```
+
+Rules:
+
+- preview is available only under `import.meta.env.DEV`;
+- configured set IDs must be 001-006;
+- missing or invalid trials remain errors within selected sets;
+- unrelated sets are excluded from validation and media preload;
+- configured passes and choice counts drive the shortened progression;
+- the UI always identifies the state as a development preview;
+- production build, offline audit, and ZIP packaging use strict five-trial/six-set validation.
+
+This mode supports iterative content/UI preview but cannot be used to create a release package around incomplete content.
+
+### 7.3 Vite
 
 - Set `base: "./"`.
 - Keep `index.html` at the build output root.
@@ -384,7 +409,7 @@ Accepted language identifiers shall be lower-case, hyphen-safe path segments. Th
     lang/
       english/
         pick_one.json
-        audios/                 # future; initially absent
+        audios/
     licenses.json
   src/
     app/

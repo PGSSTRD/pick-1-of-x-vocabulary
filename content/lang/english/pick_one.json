@@ -59,8 +59,8 @@
   		"stimulus" : "bam"
   	},{
   		"object_id" : "ban",
-  		"stimulus" : "ban"
-  	},
+    "stimulus" : "ban"
+  }
   ],
   "trial_list": [
   	{
