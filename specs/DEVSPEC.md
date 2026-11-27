@@ -155,7 +155,7 @@ The validator must report:
 - sets 004-006 are missing;
 - sets 001-003 do not have five trials;
 - images for `nat`, `nap`, `pat`, `pam`, `bam`, and `ban` are missing when those IDs are used as picture stimuli;
-- all 20 preliminary English MP3 files are currently missing.
+- all 20 preliminary English MP3 files are present; they are not yet referenced by `pick_one.json`.
 
 Production/release builds shall fail when blocking validation errors exist. A development-only static analysis view may display the validation report and individually valid records for implementation testing. It shall not silently launch a corrected set.
 
@@ -591,6 +591,7 @@ No unknown shall be resolved implicitly in code. The following questions block t
 | 2026-11-27 | Treat the supplied JSON as source data, not a valid release pack. | It contains only three trials and violates array size and target-membership constraints. |
 | 2026-11-27 | Do not synthesize sounds or substitute remote speech. | Audio will be added later by the product owner. |
 | 2026-11-27 | Store 20 preliminary MP3s under `content/lang/english/audios/`: 6 letter sounds, 6 letter names, and 8 words with existing drawings. | Explicit content-owner decision; filenames and scope are recorded in `PRD.md` section 6.2. |
+| 2026-11-27 | Map letter `c` to `letter-c-sound.mp3` and `letter-c-name.mp3`. | Consistent with the identity-based letter filename convention. |
 | 2026-11-27 | Select foils from authored candidates but shuffle guidance and final choices. | Preserves pedagogical candidates while satisfying explicit random-order requirements. |
 | 2026-11-27 | Require a 4/5 integer threshold. | Exactly represents 80% of five trials. |
 

@@ -160,7 +160,7 @@ Resolve each of the eight current supplied SVG names. Report missing picture ass
 
 ### T-CONT-016 - Audio resolution
 
-With audio absent, audio-dependent release validation fails with one actionable error per unresolved logical reference. A complete fixture passes when:
+Audio-dependent release validation checks every reference before gameplay. A complete fixture passes when:
 
 - it references the 20 preliminary MP3s beneath `content/lang/english/audios/`;
 - the six letter sounds are `letter-a-sound.mp3`, `letter-c-sound.mp3`, `letter-m-sound.mp3`, `letter-n-sound.mp3`, `letter-p-sound.mp3`, and `letter-t-sound.mp3`;
@@ -168,6 +168,8 @@ With audio absent, audio-dependent release validation fails with one actionable 
 - the eight words are `word-bat.mp3`, `word-can.mp3`, `word-cap.mp3`, `word-cat.mp3`, `word-man.mp3`, `word-map.mp3`, `word-mat.mp3`, and `word-pan.mp3`.
 
 The same word MP3 may be reused by Sets 4 and 5. Sounds for `nat`, `nap`, `pat`, `pam`, `bam`, and `ban` are not required before corresponding drawings exist.
+
+Also assert that the current repository inventory contains exactly these 20 preliminary files and no required filename is absent. This inventory assertion is separate from content-reference validation.
 
 ### T-CONT-017 - `pick_one.json` diagnostic snapshot
 

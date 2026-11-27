@@ -117,7 +117,7 @@ The canonical supplied file is `content/lang/english/pick_one.json`. The applica
 | PR-CR-04 | Every referenced object shall exist exactly once in the object list. |
 | PR-CR-05 | Every trial shall contain one target, at least one foil, no more than six choices, and a unique position for each choice. |
 | PR-CR-06 | Picture stimuli shall resolve to packaged SVG, PNG, JPEG, or WebP assets. Missing image references are release-blocking. |
-| PR-CR-07 | Audio references shall resolve to packaged local files. The preliminary English inventory is MP3 and is stored under `content/lang/english/audios`; no audio files are part of the present delivery. |
+| PR-CR-07 | Audio references shall resolve to packaged local files. The preliminary English inventory is 20 MP3 files stored under `content/lang/english/audios`. |
 | PR-CR-08 | The file shall use relative paths only. Content must never name an external CDN or network service. |
 
 ### 6.1 Current supplied-content gaps
@@ -129,7 +129,7 @@ The supplied JSON is a prototype, not yet a complete release content pack:
 - `trial 003` names `c` as its target but does not include `c` in `obj_array`;
 - the images cover 8 word objects (`bat`, `can`, `cap`, `cat`, `man`, `map`, `mat`, `pan`);
 - six listed word objects (`nat`, `nap`, `pat`, `pam`, `bam`, `ban`) do not have corresponding SVG files;
-- no audio content is present.
+- the 20 preliminary audio files are now present.
 
 These gaps shall be reported by the content validator. They shall not be hidden by generated assets, guessed mappings, or fallback "correct" choices. Completion of production-ready JSON and media is a prerequisite to a release, but not to engine implementation or tests.
 
@@ -162,6 +162,8 @@ The initial language-specific audio production scope is 20 MP3 files under `cont
   - `word-pan.mp3`
 
 Sets 4 and 5 may reuse the same eight word files if they select the same words. Sounds for `nat`, `nap`, `pat`, `pam`, `bam`, and `ban` are deferred until drawings for those words are supplied. The final five guidance identities for each set remain a content-selection decision.
+
+`letter-c-sound.mp3` contains the selected /k/ sound for the letter `c`, while `letter-c-name.mp3` contains the letter name. This filename pair follows the same convention as every other letter.
 
 ## 7. Curious Reader integration
 
