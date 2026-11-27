@@ -1,0 +1,46 @@
+{
+  "assets": [
+    {
+      "path": "assets/images/cat.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original vector illustration; no external assets used."
+    },
+    {
+      "path": "assets/images/dog.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original vector illustration; no external assets used."
+    },
+    {
+      "path": "assets/images/rabbit.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original vector illustration; no external assets used."
+    },
+    {
+      "path": "assets/images/bird.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original vector illustration; no external assets used."
+    },
+    {
+      "path": "assets/images/fox.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original vector illustration; no external assets used."
+    },
+    {
+      "path": "assets/icons/audio-unmuted-v2.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original AI-assisted vector icon derived from audio-unmuted.svg by removing the circle and recoloring the stroke green; speaker geometry and position are unchanged. No external artwork used. Active unmuted and unavailable-state icon. CC0-1.0 dedication approved by the project owner on 2026-11-17."
+    }
+  ]
+}
