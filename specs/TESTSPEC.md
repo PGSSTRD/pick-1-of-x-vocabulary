@@ -160,7 +160,14 @@ Resolve each of the eight current supplied SVG names. Report missing picture ass
 
 ### T-CONT-016 - Audio resolution
 
-With audio absent, audio-dependent release validation fails with one actionable error per unresolved logical reference. A future complete fixture passes.
+With audio absent, audio-dependent release validation fails with one actionable error per unresolved logical reference. A complete fixture passes when:
+
+- it references the 20 preliminary MP3s beneath `content/lang/english/audios/`;
+- the six letter sounds are `letter-a-sound.mp3`, `letter-c-sound.mp3`, `letter-m-sound.mp3`, `letter-n-sound.mp3`, `letter-p-sound.mp3`, and `letter-t-sound.mp3`;
+- the six letter names are `letter-a-name.mp3`, `letter-c-name.mp3`, `letter-m-name.mp3`, `letter-n-name.mp3`, `letter-p-name.mp3`, and `letter-t-name.mp3`;
+- the eight words are `word-bat.mp3`, `word-can.mp3`, `word-cap.mp3`, `word-cat.mp3`, `word-man.mp3`, `word-map.mp3`, `word-mat.mp3`, and `word-pan.mp3`.
+
+The same word MP3 may be reused by Sets 4 and 5. Sounds for `nat`, `nap`, `pat`, `pam`, `bam`, and `ban` are not required before corresponding drawings exist.
 
 ### T-CONT-017 - `pick_one.json` diagnostic snapshot
 
@@ -515,7 +522,7 @@ All PNG icon fixtures/images have a PNG file signature and identify as true PNG;
 
 ### T-PKG-007 - Language data/audio
 
-Every future audio reference is beneath `lang/english/audios/` and exists.
+Every preliminary audio file is sourced from `content/lang/english/audios/`, copied to `lang/english/audios/` in the language ZIP, and exists at every path referenced by the language data.
 
 ### T-PKG-008 - Relative manifest
 

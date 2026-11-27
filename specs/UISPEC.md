@@ -103,6 +103,8 @@ Audio button:
 - disabled only during media loading or while the player is known to be playing;
 - does not navigate away.
 
+The preliminary English recordings are language-specific MP3 assets sourced from `content/lang/english/audios/`. Their names begin with `letter-` for Sets 1-2 and `word-` for Sets 4-5; the UI shall not alter these names or infer a remote speech source.
+
 Autoplay is best-effort and must not be required; the explicit replay control supports browser/user-agent autoplay restrictions.
 
 ### 3.4 Choice region

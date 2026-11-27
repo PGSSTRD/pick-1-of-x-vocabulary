@@ -117,7 +117,7 @@ The canonical supplied file is `content/lang/english/pick_one.json`. The applica
 | PR-CR-04 | Every referenced object shall exist exactly once in the object list. |
 | PR-CR-05 | Every trial shall contain one target, at least one foil, no more than six choices, and a unique position for each choice. |
 | PR-CR-06 | Picture stimuli shall resolve to packaged SVG, PNG, JPEG, or WebP assets. Missing image references are release-blocking. |
-| PR-CR-07 | Audio references shall resolve to packaged MP3 or WAV files once audio is supplied. No audio files are part of the present delivery. |
+| PR-CR-07 | Audio references shall resolve to packaged local files. The preliminary English inventory is MP3 and is stored under `content/lang/english/audios`; no audio files are part of the present delivery. |
 | PR-CR-08 | The file shall use relative paths only. Content must never name an external CDN or network service. |
 
 ### 6.1 Current supplied-content gaps
@@ -132,6 +132,36 @@ The supplied JSON is a prototype, not yet a complete release content pack:
 - no audio content is present.
 
 These gaps shall be reported by the content validator. They shall not be hidden by generated assets, guessed mappings, or fallback "correct" choices. Completion of production-ready JSON and media is a prerequisite to a release, but not to engine implementation or tests.
+
+### 6.2 Preliminary audio inventory
+
+The initial language-specific audio production scope is 20 MP3 files under `content/lang/english/audios/`:
+
+- Six letter sounds for `a`, `c`, `m`, `n`, `p`, and `t`:
+  - `letter-a-sound.mp3`
+  - `letter-c-sound.mp3`
+  - `letter-m-sound.mp3`
+  - `letter-n-sound.mp3`
+  - `letter-p-sound.mp3`
+  - `letter-t-sound.mp3`
+- Six letter-name pronunciations for the same letters:
+  - `letter-a-name.mp3`
+  - `letter-c-name.mp3`
+  - `letter-m-name.mp3`
+  - `letter-n-name.mp3`
+  - `letter-p-name.mp3`
+  - `letter-t-name.mp3`
+- Eight word pronunciations for the word objects that currently have drawings:
+  - `word-bat.mp3`
+  - `word-can.mp3`
+  - `word-cap.mp3`
+  - `word-cat.mp3`
+  - `word-man.mp3`
+  - `word-map.mp3`
+  - `word-mat.mp3`
+  - `word-pan.mp3`
+
+Sets 4 and 5 may reuse the same eight word files if they select the same words. Sounds for `nat`, `nap`, `pat`, `pam`, `bam`, and `ban` are deferred until drawings for those words are supplied. The final five guidance identities for each set remain a content-selection decision.
 
 ## 7. Curious Reader integration
 

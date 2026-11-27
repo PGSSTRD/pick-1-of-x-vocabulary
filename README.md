@@ -9,4 +9,4 @@ The source-of-truth product and implementation specifications are:
 - [UISPEC](specs/UISPEC.md) - screens, states, responsive layout, accessibility, and Gherkin acceptance.
 - [TESTSPEC](specs/TESTSPEC.md) - test matrix, fixtures, offline checks, event contract, and release gates.
 
-The supplied `content/lang/english/pick_one.json` is a prototype content instance, not yet a valid complete release pack. The specifications explicitly document its validation gaps and treat future audio as a separate content addition."
+The supplied `content/lang/english/pick_one.json` is a prototype content instance, not yet a valid complete release pack. The specifications explicitly document its validation gaps and define a preliminary 20-file English MP3 inventory under `content/lang/english/audios`."

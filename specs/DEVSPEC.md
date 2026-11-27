@@ -21,11 +21,11 @@ No backend, authentication service, remote telemetry, or online asset service is
 
 | Set ID | Guidance kind | Choice kind | Guidance resolution |
 | --- | --- | --- | --- |
-| `001` | letter sound | letter | Future `letter-sound` audio |
-| `002` | letter name | letter | Future `letter-name` audio |
+| `001` | letter sound | letter | `letter-*-sound.mp3` |
+| `002` | letter name | letter | `letter-*-name.mp3` |
 | `003` | capital letter image | lowercase letter | Visual uppercase transformation of the configured letter token |
-| `004` | word pronunciation | picture | Future `word` audio |
-| `005` | word pronunciation | written word | Future `word` audio |
+| `004` | word pronunciation | picture | `word-*.mp3` |
+| `005` | word pronunciation | written word | Reuse `word-*.mp3` |
 | `006` | picture | written word | Packaged image |
 
 The six set IDs are part of the application contract. `level_id` selects one set definition. `trial_id` identifies a guidance trial within that set and need not be globally unique, though the combination `(level_id, trial_id)` shall be unique.
@@ -143,7 +143,7 @@ Media resolution adds these blocking release rules:
 | ID | Rule |
 | --- | --- |
 | DEV-DATA-13 | Every picture reference resolves to a packaged local image. |
-| DEV-DATA-14 | Every letter-sound, letter-name, and word-audio reference resolves to local MP3 or WAV content. |
+| DEV-DATA-14 | Every letter-sound, letter-name, and word-audio reference resolves to a local MP3 under `content/lang/english/audios/`. |
 | DEV-DATA-15 | Every path is relative, stays beneath the engine root, and contains no URL scheme or `//` authority. |
 
 ### 3.2 Current-content handling
@@ -155,7 +155,7 @@ The validator must report:
 - sets 004-006 are missing;
 - sets 001-003 do not have five trials;
 - images for `nat`, `nap`, `pat`, `pam`, `bam`, and `ban` are missing when those IDs are used as picture stimuli;
-- required audio is missing.
+- all 20 preliminary English MP3 files are currently missing.
 
 Production/release builds shall fail when blocking validation errors exist. A development-only static analysis view may display the validation report and individually valid records for implementation testing. It shall not silently launch a corrected set.
 
@@ -577,7 +577,7 @@ No unknown shall be resolved implicitly in code. The following questions block t
 | What immutable engine slug should Curious Reader reserve? | Packaging/upload | Curious Learning |
 | What stable `sub_app_id` should analytics use? | Event release | Curious Learning data team |
 | What are the final 5 guidance identities for each of the 6 sets? | Production content | Content owner |
-| What are the exact future audio filenames? | Audio-guided gameplay | Content owner; add explicit paths to the language data without changing object identity |
+| Which five guidance identities shall each set use? | Production trial content | Content owner; the preliminary audio inventory is larger than the required five-per-set selection |
 
 ## Part IV - Appendices
 
@@ -590,6 +590,7 @@ No unknown shall be resolved implicitly in code. The following questions block t
 | 2026-11-27 | Exclude Better and Great Implementation. | The requested scope is GameSpecBrief MVP only. |
 | 2026-11-27 | Treat the supplied JSON as source data, not a valid release pack. | It contains only three trials and violates array size and target-membership constraints. |
 | 2026-11-27 | Do not synthesize sounds or substitute remote speech. | Audio will be added later by the product owner. |
+| 2026-11-27 | Store 20 preliminary MP3s under `content/lang/english/audios/`: 6 letter sounds, 6 letter names, and 8 words with existing drawings. | Explicit content-owner decision; filenames and scope are recorded in `PRD.md` section 6.2. |
 | 2026-11-27 | Select foils from authored candidates but shuffle guidance and final choices. | Preserves pedagogical candidates while satisfying explicit random-order requirements. |
 | 2026-11-27 | Require a 4/5 integer threshold. | Exactly represents 80% of five trials. |
 
