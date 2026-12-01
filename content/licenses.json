@@ -62,6 +62,27 @@
       "license": "CC0-1.0",
       "source": "Created for this repository",
       "notes": "Original AI-assisted vector icon derived from audio-unmuted.svg by removing the circle and recoloring the stroke green; speaker geometry and position are unchanged. No external artwork used. Active unmuted and unavailable-state icon. CC0-1.0 dedication approved by the project owner on 2026-11-17."
+    },
+    {
+      "path": "assets/icons/star.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original five-point golden star icon with a transparent background."
+    },
+    {
+      "path": "assets/icons/star-outline.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original five-point outlined golden star icon with a white center and transparent surroundings."
+    },
+    {
+      "path": "assets/icons/star-half-outline.svg",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original five-point outlined star icon with a golden left half, white right half, and transparent surroundings."
     }
   ]
 }

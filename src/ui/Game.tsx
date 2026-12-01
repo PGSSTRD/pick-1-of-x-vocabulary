@@ -15,6 +15,7 @@ import { clearProgress, loadProgress, saveCompletion, saveProgress } from "../ga
 import { audioUrl, imageUrl } from "../media/resolver";
 import { emitEvent } from "../reporting/events";
 import { AudioButton } from "./AudioButton";
+import { ScoreStars, cumulativeScorePercentage } from "./ScoreStars";
 
 type ViewStatus = "awaiting" | "feedback" | "transition" | "retry" | "complete";
 
@@ -43,31 +44,66 @@ export function Game({ content, language, fingerprint }: GameProps) {
     try {
       const progress = loadProgress(storageLanguage, fingerprint);
       if (!progress) {
-        return { attempt: createAttempt(content, 0, 1, browserRandom), status: "awaiting" as ViewStatus };
+        return {
+          attempt: createAttempt(content, 0, 1, browserRandom),
+          status: "awaiting" as ViewStatus,
+          cumulativeCorrect: 0,
+          cumulativeMaximum: 0,
+        };
       }
       if (progress.completed) {
-        return { attempt: createAttempt(content, 0, 1, browserRandom), status: "complete" as ViewStatus };
+        return {
+          attempt: createAttempt(content, 0, 1, browserRandom),
+          status: "complete" as ViewStatus,
+          cumulativeCorrect: progress.cumulativeCorrect ?? 0,
+          cumulativeMaximum: progress.cumulativeMaximum ?? 0,
+        };
       }
       const attempt = restoreAttempt(content, progress, browserRandom);
       if (attempt.answerIndex === 5) {
-        if (!passedAttempt(attempt)) return { attempt, status: "retry" as ViewStatus };
+        if (!passedAttempt(attempt)) return {
+          attempt,
+          status: "retry" as ViewStatus,
+          cumulativeCorrect: progress.cumulativeCorrect ?? 0,
+          cumulativeMaximum: progress.cumulativeMaximum ?? 0,
+        };
         if (attempt.sequenceIndex === content.runtime.sequence.length - 1) {
-          return { attempt, status: "complete" as ViewStatus };
+          return {
+            attempt,
+            status: "complete" as ViewStatus,
+            cumulativeCorrect: progress.cumulativeCorrect ?? 0,
+            cumulativeMaximum: progress.cumulativeMaximum ?? 0,
+          };
         }
         return {
           attempt: createAttempt(content, attempt.sequenceIndex + 1, 1, browserRandom),
           status: "transition" as ViewStatus,
+          cumulativeCorrect: progress.cumulativeCorrect ?? 0,
+          cumulativeMaximum: progress.cumulativeMaximum ?? 0,
         };
       }
-      return { attempt, status: "awaiting" as ViewStatus };
+      return {
+        attempt,
+        status: "awaiting" as ViewStatus,
+        cumulativeCorrect: progress.cumulativeCorrect ?? 0,
+        cumulativeMaximum: progress.cumulativeMaximum ?? 0,
+      };
     } catch {
-      return { attempt: createAttempt(content, 0, 1, browserRandom), status: "awaiting" as ViewStatus };
+      return {
+        attempt: createAttempt(content, 0, 1, browserRandom),
+        status: "awaiting" as ViewStatus,
+        cumulativeCorrect: 0,
+        cumulativeMaximum: 0,
+      };
     }
   }, [content, fingerprint, storageLanguage]);
   const [attempt, setAttempt] = useState(initialView.attempt);
   const [status, setStatus] = useState<ViewStatus>(initialView.status);
+  const [cumulativeCorrect, setCumulativeCorrect] = useState(initialView.cumulativeCorrect);
+  const [cumulativeMaximum, setCumulativeMaximum] = useState(initialView.cumulativeMaximum);
   const [guidancePlaying, setGuidancePlaying] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [transitionPercentage, setTransitionPercentage] = useState(0);
   const [sessionStarted, setSessionStarted] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const feedbackTimer = useRef<number | null>(null);
@@ -109,9 +145,13 @@ export function Game({ content, language, fingerprint }: GameProps) {
     if (feedbackTimer.current !== null) window.clearTimeout(feedbackTimer.current);
   }, []);
 
-  const persist = (nextAttempt: Attempt) => {
+  const persist = (
+    nextAttempt: Attempt,
+    correct = cumulativeCorrect,
+    maximum = cumulativeMaximum,
+  ) => {
     try {
-      saveProgress(storageLanguage, fingerprint, nextAttempt);
+      saveProgress(storageLanguage, fingerprint, nextAttempt, correct, maximum);
     } catch {
       // Storage denial leaves gameplay in memory.
     }
@@ -147,6 +187,10 @@ export function Game({ content, language, fingerprint }: GameProps) {
       setStatus("retry");
       return;
     }
+    const nextCumulativeCorrect = cumulativeCorrect + nextAttempt.correctCount;
+    const nextCumulativeMaximum = cumulativeMaximum + nextAttempt.trials.length;
+    setCumulativeCorrect(nextCumulativeCorrect);
+    setCumulativeMaximum(nextCumulativeMaximum);
     if (attempt.sequenceIndex === content.runtime.sequence.length - 1) {
       emitEvent("user_sessions_data", {
         type: "session_completed",
@@ -154,7 +198,13 @@ export function Game({ content, language, fingerprint }: GameProps) {
         duration_seconds: Math.max(0, Math.round((Date.now() - sessionStartedAt.current) / 1000)),
       });
       try {
-        saveCompletion(storageLanguage, fingerprint, nextAttempt);
+        saveCompletion(
+          storageLanguage,
+          fingerprint,
+          nextAttempt,
+          nextCumulativeCorrect,
+          nextCumulativeMaximum,
+        );
       } catch {
         // Completion remains visible for the current session.
       }
@@ -162,11 +212,12 @@ export function Game({ content, language, fingerprint }: GameProps) {
       return;
     }
     const next = createAttempt(content, attempt.sequenceIndex + 1, 1, browserRandom);
+    setTransitionPercentage(Math.round((nextAttempt.correctCount / nextAttempt.trials.length) * 100));
     setAttempt(next);
     setFeedback(null);
     attemptStartedAt.current = Date.now();
     setStatus("transition");
-    persist(next);
+    persist(next, nextCumulativeCorrect, nextCumulativeMaximum);
   };
 
   const select = (selectedId: string) => {
@@ -215,12 +266,14 @@ export function Game({ content, language, fingerprint }: GameProps) {
       // Restart remains available when storage is blocked.
     }
     const next = createAttempt(content, 0, 1, browserRandom);
+    setCumulativeCorrect(0);
+    setCumulativeMaximum(0);
     setAttempt(next);
     setFeedback(null);
     setStatus("awaiting");
     attemptStartedAt.current = Date.now();
     sessionStartedAt.current = Date.now();
-    persist(next);
+    persist(next, 0, 0);
   };
 
   if (status === "complete") {
@@ -228,7 +281,10 @@ export function Game({ content, language, fingerprint }: GameProps) {
       <main className="game-shell state-page">
         <h1 ref={headingRef} tabIndex={-1}>You finished all the activities!</h1>
         <p>Great work completing Pick 1 of X.</p>
-        <button type="button" className="primary-button" onClick={restart}>Start again</button>
+        <div className="transition-actions">
+          <button type="button" className="primary-button" onClick={restart}>Start again</button>
+          <ScoreStars percentage={cumulativeScorePercentage(cumulativeCorrect, cumulativeMaximum)} />
+        </div>
       </main>
     );
   }
@@ -237,8 +293,11 @@ export function Game({ content, language, fingerprint }: GameProps) {
     return (
       <main className="game-shell state-page">
         <h1 ref={headingRef} tabIndex={-1}>Let's try that set again</h1>
-        <p>You answered {attempt.correctCount} of {attempt.trials.length}. We'll practice these again.</p>
-        <button type="button" className="primary-button" onClick={retry}>Try again</button>
+        <p>You answered {attempt.correctCount} of {attempt.trials.length} correctly. We'll practice these again.</p>
+        <div className="transition-actions">
+          <button type="button" className="primary-button" onClick={retry}>Try again</button>
+          <ScoreStars percentage={(attempt.correctCount / attempt.trials.length) * 100} />
+        </div>
       </main>
     );
   }
@@ -249,7 +308,10 @@ export function Game({ content, language, fingerprint }: GameProps) {
       <main className="game-shell state-page">
         <h1 ref={headingRef} tabIndex={-1}>Great work</h1>
         <p>Continuing to Set {Number(nextEntry.setId)} ({nextEntry.pass === "easy" ? "Practice" : "Challenge"}).</p>
-        <button type="button" className="primary-button" onClick={() => setStatus("awaiting")}>Continue</button>
+        <div className="transition-actions">
+          <button type="button" className="primary-button" onClick={() => setStatus("awaiting")}>Continue</button>
+          <ScoreStars percentage={transitionPercentage} />
+        </div>
       </main>
     );
   }

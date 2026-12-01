@@ -11,6 +11,8 @@ export interface SavedProgress {
   correctCount: number;
   savedAt: string;
   completed: boolean;
+  cumulativeCorrect?: number;
+  cumulativeMaximum?: number;
 }
 
 export function progressKey(language: string): string {
@@ -21,6 +23,8 @@ export function saveProgress(
   language: string,
   contentFingerprint: string,
   attempt: Attempt,
+  cumulativeCorrect = 0,
+  cumulativeMaximum = 0,
 ): void {
   const value: SavedProgress = {
     schemaVersion: 1,
@@ -32,6 +36,8 @@ export function saveProgress(
     correctCount: attempt.correctCount,
     savedAt: new Date().toISOString(),
     completed: false,
+    cumulativeCorrect,
+    cumulativeMaximum,
   };
   localStorage.setItem(progressKey(language), JSON.stringify(value));
 }
@@ -81,6 +87,8 @@ export function saveCompletion(
   language: string,
   contentFingerprint: string,
   attempt: Attempt,
+  cumulativeCorrect: number,
+  cumulativeMaximum: number,
 ): void {
   const saved: SavedProgress = {
     schemaVersion: 1,
@@ -92,6 +100,8 @@ export function saveCompletion(
     correctCount: attempt.correctCount,
     savedAt: new Date().toISOString(),
     completed: true,
+    cumulativeCorrect,
+    cumulativeMaximum,
   };
   localStorage.setItem(progressKey(language), JSON.stringify(saved));
 }

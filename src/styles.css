@@ -155,6 +155,40 @@ summary:focus-visible {
   color: #fff;
 }
 
+.score-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16.8px;
+}
+
+.transition-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.score-stars img {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  transform-origin: center;
+}
+
+.score-stars .star-pop {
+  animation: star-pop 500ms ease-out both;
+}
+
+@keyframes star-pop {
+  from {
+    transform: scale(2);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 .choice-grid {
   flex: 1;
   display: grid;
@@ -198,6 +232,9 @@ summary:focus-visible {
   font-size: clamp(1.5rem, 6vw, 3rem);
   font-weight: 900;
   overflow-wrap: anywhere;
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(-0.08em);
 }
 
 .letter-choice {
