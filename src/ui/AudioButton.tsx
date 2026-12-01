@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface AudioButtonProps {
   src: string;
@@ -7,26 +7,62 @@ interface AudioButtonProps {
 }
 
 export function AudioButton({ src, label, onPlaybackStateChange }: AudioButtonProps) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const requestRef = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [played, setPlayed] = useState(false);
   const [error, setError] = useState(false);
+  const bufferRef = useRef<AudioBuffer | null>(null);
+  const contextRef = useRef<AudioContext | null>(null);
+
+  useEffect(() => {
+    return () => {
+      requestRef.current += 1;
+      sourceRef.current?.stop();
+      onPlaybackStateChange?.(false);
+    };
+  }, [onPlaybackStateChange]);
 
   const play = async () => {
-    const audio = audioRef.current;
-    if (!audio) {
-      setError(true);
-      return;
-    }
+    const request = ++requestRef.current;
+    sourceRef.current?.stop();
     try {
       setError(false);
-      audio.pause();
-      audio.currentTime = 0;
       setPlaying(true);
       onPlaybackStateChange?.(true);
-      await audio.play();
+      const context = contextRef.current ?? new AudioContext();
+      contextRef.current = context;
+      await context.resume();
+      if (!bufferRef.current) {
+        const data = await new Promise<ArrayBuffer>((resolve, reject) => {
+          const request = new XMLHttpRequest();
+          request.open("GET", src, true);
+          request.responseType = "arraybuffer";
+          request.onload = () => {
+            if (request.status === 0 || request.status === 200) resolve(request.response);
+            else reject(new Error(`Audio request failed with status ${request.status}.`));
+          };
+          request.onerror = () => reject(new Error("Audio request failed."));
+          request.send();
+        });
+        bufferRef.current = await context.decodeAudioData(data.slice(0));
+      }
+      if (requestRef.current !== request) return;
+      const source = context.createBufferSource();
+      source.buffer = bufferRef.current;
+      source.connect(context.destination);
+      sourceRef.current = source;
+      source.onended = () => {
+        if (sourceRef.current !== source) return;
+        sourceRef.current = null;
+        setPlaying(false);
+        onPlaybackStateChange?.(false);
+      };
+      source.start();
       setPlayed(true);
     } catch {
+      if (requestRef.current !== request) return;
+      sourceRef.current = null;
       setPlaying(false);
       onPlaybackStateChange?.(false);
       setError(true);
@@ -41,32 +77,6 @@ export function AudioButton({ src, label, onPlaybackStateChange }: AudioButtonPr
         </svg>
         <span>{playing ? "Playing…" : played ? "Play again" : "Play instruction"}</span>
       </button>
-      <audio
-        src={src}
-        preload="auto"
-        onPlay={() => {
-          setPlaying(true);
-          onPlaybackStateChange?.(true);
-        }}
-        onEnded={() => {
-          setPlaying(false);
-          onPlaybackStateChange?.(false);
-        }}
-        onPause={() => {
-          setPlaying(false);
-          onPlaybackStateChange?.(false);
-        }}
-        onError={() => {
-          setPlaying(false);
-          onPlaybackStateChange?.(false);
-          setError(true);
-        }}
-        ref={(element) => {
-          if (element) audioRef.current = element;
-        }}
-        hidden
-        aria-busy={playing}
-      />
       {error && <span className="audio-error" role="status">Audio could not play. Please try again.</span>}
     </div>
   );

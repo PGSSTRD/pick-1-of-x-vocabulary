@@ -94,6 +94,10 @@ summary:focus-visible {
   font-size: clamp(1.35rem, 4vw, 2rem);
 }
 
+.guidance h1:focus {
+  outline: none;
+}
+
 .guidance-image {
   width: min(136px, 32vw);
   height: min(136px, 32vw);

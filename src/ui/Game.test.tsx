@@ -16,6 +16,10 @@ vi.mock("../media/resolver", async (importOriginal) => {
   };
 });
 
+vi.mock("./AudioButton", () => ({
+  AudioButton: ({ src }: { src: string }) => <div data-testid="guidance-audio" data-src={src} />,
+}));
+
 describe("Game", () => {
   beforeEach(() => localStorage.clear());
 
@@ -39,8 +43,7 @@ describe("Game", () => {
     const content = validContent();
     render(<Game content={content} language="english" fingerprint="test" />);
     const choices = screen.getAllByRole("button", { name: /^[acmnpt]$/ });
-    const audio = screen.getByRole("button", { name: /Play instruction/ });
-    expect(audio).toBeInTheDocument();
+    expect(screen.getByTestId("guidance-audio")).toBeInTheDocument();
     fireEvent.click(choices[0]);
     expect(screen.getByText(/Correct|Not this one/)).toBeInTheDocument();
     vi.useRealTimers();
@@ -53,7 +56,7 @@ describe("Game", () => {
 
     for (let index = 0; index < 5; index += 1) {
       const choices = screen.getAllByRole("button", { name: /^[acmnpt]$/ });
-      const audioSrc = document.querySelector("audio")?.getAttribute("src") ?? "";
+      const audioSrc = screen.getByTestId("guidance-audio").getAttribute("data-src") ?? "";
       const target = audioSrc.match(/\/audio\/([^.]+)\.mp3$/)?.[1];
       const targetButton = choices.find((choice) => choice.textContent === target);
       if (!targetButton) throw new Error("Target button was not rendered.");
