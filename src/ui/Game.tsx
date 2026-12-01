@@ -283,7 +283,10 @@ export function Game({ content, language, fingerprint }: GameProps) {
         <p>Great work completing Pick 1 of X.</p>
         <div className="transition-actions">
           <button type="button" className="primary-button" onClick={restart}>Start again</button>
-          <ScoreStars percentage={cumulativeScorePercentage(cumulativeCorrect, cumulativeMaximum)} />
+          <ScoreStars
+            percentage={cumulativeScorePercentage(cumulativeCorrect, cumulativeMaximum)}
+            celebrationSound="./assets/audios/applause-ii-faded.mp3"
+          />
         </div>
       </main>
     );

@@ -23,9 +23,9 @@ describe("ScoreStars", () => {
     vi.useFakeTimers();
     const { container } = render(<ScoreStars percentage={80} />);
     expect(container.querySelectorAll('img[src="./assets/icons/star-outline.svg"]')).toHaveLength(5);
-    act(() => vi.advanceTimersByTime(500));
+    act(() => vi.advanceTimersByTime(250));
     expect(container.querySelectorAll('img[src="./assets/icons/star.svg"]')).toHaveLength(1);
-    act(() => vi.advanceTimersByTime(1800));
+    act(() => vi.advanceTimersByTime(900));
     expect(container.querySelectorAll('img[src="./assets/icons/star.svg"]')).toHaveLength(4);
     expect(screen.getByLabelText("80% set score")).toBeInTheDocument();
     vi.useRealTimers();
@@ -37,5 +37,15 @@ describe("ScoreStars", () => {
     expect(cumulativeScorePercentage(54, 60)).toBe(90);
     expect(cumulativeScorePercentage(59, 60)).toBe(90);
     expect(cumulativeScorePercentage(60, 60)).toBe(100);
+  });
+
+  it("rotates all five stars only after a 100% score has finished appearing", () => {
+    vi.useFakeTimers();
+    const { container } = render(<ScoreStars percentage={100} />);
+    act(() => vi.advanceTimersByTime(1600));
+    expect(container.querySelectorAll(".star-spin")).toHaveLength(0);
+    act(() => vi.advanceTimersByTime(100));
+    expect(container.querySelectorAll(".star-spin")).toHaveLength(5);
+    vi.useRealTimers();
   });
 });

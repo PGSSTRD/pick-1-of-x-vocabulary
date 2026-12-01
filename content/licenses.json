@@ -83,6 +83,202 @@
       "license": "CC0-1.0",
       "source": "Created for this repository",
       "notes": "Original five-point outlined star icon with a golden left half, white right half, and transparent surroundings."
+    },
+    {
+      "path": "assets/audios/celebration-ta-da.mp3",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Created for this repository",
+      "notes": "Original synthesized 1.4-second C-major ta-da flourish; no external samples or recordings used."
+    },
+    {
+      "path": "assets/audios/applause-ii-faded.mp3",
+      "creator": "thore",
+      "license": "Public Domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Applause_ii.ogg",
+      "notes": "Five-second edited derivative of the public-domain applause-ii.ogg recording; first second removed, linear 0.5-second fade-in, and existing fade-out to silence at the end."
+    },
+    {
+      "path": "lang/english/audios/letter-a-name.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-name pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-a-sound.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-sound pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-c-name.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-name pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-c-sound.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-sound pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-m-name.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-name pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-m-sound.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-sound pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-n-name.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-name pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-n-sound.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-sound pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-p-name.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-name pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-p-sound.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-sound pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-t-name.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-name pronunciation."
+    },
+    {
+      "path": "lang/english/audios/letter-t-sound.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English letter-sound pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-bam.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-ban.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-bat.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-can.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-cap.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-cat.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-man.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-map.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-mat.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-nap.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-nat.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-pam.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-pan.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/word-pat.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English word pronunciation."
     }
   ]
 }

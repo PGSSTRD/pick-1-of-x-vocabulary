@@ -177,7 +177,11 @@ summary:focus-visible {
 }
 
 .score-stars .star-pop {
-  animation: star-pop 500ms ease-out both;
+  animation: star-pop 250ms ease-out both;
+}
+
+.score-stars .star-spin {
+  animation: star-celebration 1400ms both;
 }
 
 @keyframes star-pop {
@@ -186,6 +190,21 @@ summary:focus-visible {
   }
   to {
     transform: scale(1);
+  }
+}
+
+@keyframes star-celebration {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+  71.429% {
+    transform: rotate(360deg) scale(1);
+  }
+  85.714% {
+    transform: rotate(360deg) scale(2);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
   }
 }
 
