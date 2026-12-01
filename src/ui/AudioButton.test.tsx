@@ -82,4 +82,45 @@ describe("AudioButton", () => {
     fireEvent.click(screen.getByRole("button", { name: /Play again/ }));
     await waitFor(() => expect(start).toHaveBeenCalledTimes(2));
   });
+
+  it("attempts one automatic playback without suppressing manual replay", async () => {
+    const { rerender } = render(
+      <AudioButton
+        src="./lang/english/audios/word-cat.mp3"
+        label="Listen to the instruction"
+        autoPlay
+      />,
+    );
+
+    await waitFor(() => expect(start).toHaveBeenCalledTimes(1));
+    rerender(
+      <AudioButton
+        src="./lang/english/audios/word-cat.mp3"
+        label="Listen to the instruction"
+        autoPlay
+      />,
+    );
+    expect(start).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: /Play again|Play instruction/ }));
+    await waitFor(() => expect(start).toHaveBeenCalledTimes(2));
+  });
+
+  it("does not show an error when automatic playback is blocked", async () => {
+    vi.stubGlobal("AudioContext", class {
+      destination = {};
+      resume = vi.fn().mockRejectedValue(new Error("autoplay blocked"));
+      decodeAudioData = vi.fn();
+      createBufferSource = vi.fn();
+    });
+    render(
+      <AudioButton
+        src="./lang/english/audios/word-cat.mp3"
+        label="Listen to the instruction"
+        autoPlay
+      />,
+    );
+
+    await waitFor(() => expect(screen.queryByText("Audio could not play. Please try again.")).not.toBeInTheDocument());
+    expect(screen.getByRole("button", { name: /Play instruction/ })).toBeInTheDocument();
+  });
 });

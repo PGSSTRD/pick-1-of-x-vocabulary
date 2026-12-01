@@ -4,14 +4,16 @@ interface AudioButtonProps {
   src: string;
   label: string;
   onPlaybackStateChange?: (playing: boolean) => void;
+  autoPlay?: boolean;
 }
 
-export function AudioButton({ src, label, onPlaybackStateChange }: AudioButtonProps) {
+export function AudioButton({ src, label, onPlaybackStateChange, autoPlay = false }: AudioButtonProps) {
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
   const requestRef = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [played, setPlayed] = useState(false);
   const [error, setError] = useState(false);
+  const autoPlayAttemptedRef = useRef(false);
   const bufferRef = useRef<AudioBuffer | null>(null);
   const contextRef = useRef<AudioContext | null>(null);
 
@@ -19,11 +21,10 @@ export function AudioButton({ src, label, onPlaybackStateChange }: AudioButtonPr
     return () => {
       requestRef.current += 1;
       sourceRef.current?.stop();
-      onPlaybackStateChange?.(false);
     };
-  }, [onPlaybackStateChange]);
+  }, []);
 
-  const play = async () => {
+  const play = async (automatic = false) => {
     const request = ++requestRef.current;
     sourceRef.current?.stop();
     try {
@@ -65,13 +66,22 @@ export function AudioButton({ src, label, onPlaybackStateChange }: AudioButtonPr
       sourceRef.current = null;
       setPlaying(false);
       onPlaybackStateChange?.(false);
-      setError(true);
+      if (!automatic) setError(true);
     }
   };
 
+  useEffect(() => {
+    if (!autoPlay || autoPlayAttemptedRef.current) return;
+    const timer = window.setTimeout(() => {
+      autoPlayAttemptedRef.current = true;
+      void play(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [autoPlay, src]);
+
   return (
     <div className="audio-control">
-      <button className="audio-button" type="button" onClick={play} aria-label={`${played ? "Play again" : "Play instruction"}: ${label}`}>
+      <button className="audio-button" type="button" onClick={() => void play()} aria-label={`${played ? "Play again" : "Play instruction"}: ${label}`}>
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M4 9h5l6-5v16l-6-5H4z" />
         </svg>

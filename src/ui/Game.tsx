@@ -278,6 +278,7 @@ export function Game({ content, language, fingerprint }: GameProps) {
             src={guidance.audio}
             label="Listen to the instruction"
             onPlaybackStateChange={setGuidancePlaying}
+            autoPlay
           />
         )}
         {guidance.image && <img className="guidance-image" src={guidance.image} alt={stimulusName(content, guidance.hiddenTarget)} />}
