@@ -63,88 +63,424 @@
   }
   ],
   "trial_list": [
-  	{
-  		"trial_id" : "002",
-  		"level_id" : "002",
-  		"array_size" : "9",
-  		"target_id" : "cat",
-  		"obj_array" : [
-  			{
-  				"pos" : ["0", "0"],
-  				"obj_id" : "cat"
-        },{
-        	"pos" : ["0","1"],
-        	"obj_id" : "bat"
-        },{
-        	"pos" : ["1","0"],
-        	"obj_id" : "mat"
-        },{
-        	"pos" : ["1","1"],
-        	"obj_id" : "nat"
-        },{
-        	"pos" : ["0","2"],
-        	"obj_id" : "man"
-        },{
-        	"pos" : ["1","2"],
-        	"obj_id" : "pam"
-        },{
-        	"pos" : ["2","0"],
-        	"obj_id" : "pan"
-        },{
-        	"pos" : ["2","1"],
-        	"obj_id" : "can"
-        },{
-        	"pos" : ["2","2"],
-        	"obj_id" : "bam"
-        }
-  		]
-  	},
     {
-  		"trial_id" : "001",
-  		"level_id" : "001",
-  		"array_size" : "6",
-  		"target_id" : "c",
-  		"obj_array" : [
-  			{
-  				"pos" : ["0", "0"],
-  				"obj_id" : "a"
-        },{
-        	"pos" : ["0","1"],
-        	"obj_id" : "m"
-        },{
-        	"pos" : ["1","0"],
-        	"obj_id" : "n"
-        },{
-        	"pos" : ["1","1"],
-        	"obj_id" : "c"
-        },{
-        	"pos" : ["0","2"],
-        	"obj_id" : "t"
-        },{
-        	"pos" : ["1","2"],
-        	"obj_id" : "p"
-        }
-  		]
-  	},
+      "trial_id": "001",
+      "level_id": "001",
+      "array_size": "6",
+      "target_id": "c",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "a" },
+        { "pos": ["0", "1"], "obj_id": "m" },
+        { "pos": ["1", "0"], "obj_id": "n" },
+        { "pos": ["1", "1"], "obj_id": "c" },
+        { "pos": ["0", "2"], "obj_id": "t" },
+        { "pos": ["1", "2"], "obj_id": "p" }
+      ]
+    },
     {
-  		"trial_id" : "003",
-  		"level_id" : "003",
-  		"array_size" : "4",
-  		"target_id" : "c",
-  		"obj_array" : [
-  			{
-  				"pos" : ["0", "0"],
-  				"obj_id" : "cat"
-        },{
-        	"pos" : ["0","1"],
-        	"obj_id" : "cap"
-        },{
-        	"pos" : ["1","0"],
-        	"obj_id" : "mat"
-        },{
-        	"pos" : ["1","1"],
-        	"obj_id" : "map"
-        }
+      "trial_id": "002",
+      "level_id": "001",
+      "array_size": "6",
+      "target_id": "a",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "p" },
+        { "pos": ["0", "1"], "obj_id": "c" },
+        { "pos": ["1", "0"], "obj_id": "t" },
+        { "pos": ["1", "1"], "obj_id": "a" },
+        { "pos": ["0", "2"], "obj_id": "n" },
+        { "pos": ["1", "2"], "obj_id": "m" }
+      ]
+    },
+    {
+      "trial_id": "003",
+      "level_id": "001",
+      "array_size": "6",
+      "target_id": "m",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "n" },
+        { "pos": ["0", "1"], "obj_id": "a" },
+        { "pos": ["1", "0"], "obj_id": "p" },
+        { "pos": ["1", "1"], "obj_id": "m" },
+        { "pos": ["0", "2"], "obj_id": "c" },
+        { "pos": ["1", "2"], "obj_id": "t" }
+      ]
+    },
+    {
+      "trial_id": "004",
+      "level_id": "001",
+      "array_size": "6",
+      "target_id": "n",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "t" },
+        { "pos": ["0", "1"], "obj_id": "p" },
+        { "pos": ["1", "0"], "obj_id": "n" },
+        { "pos": ["1", "1"], "obj_id": "c" },
+        { "pos": ["0", "2"], "obj_id": "m" },
+        { "pos": ["1", "2"], "obj_id": "a" }
+      ]
+    },
+    {
+      "trial_id": "005",
+      "level_id": "001",
+      "array_size": "6",
+      "target_id": "p",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "m" },
+        { "pos": ["0", "1"], "obj_id": "t" },
+        { "pos": ["1", "0"], "obj_id": "a" },
+        { "pos": ["1", "1"], "obj_id": "n" },
+        { "pos": ["0", "2"], "obj_id": "p" },
+        { "pos": ["1", "2"], "obj_id": "c" }
+      ]
+    },
+    {
+      "trial_id": "001",
+      "level_id": "002",
+      "array_size": "6",
+      "target_id": "a",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "m" },
+        { "pos": ["0", "1"], "obj_id": "t" },
+        { "pos": ["1", "0"], "obj_id": "a" },
+        { "pos": ["1", "1"], "obj_id": "p" },
+        { "pos": ["0", "2"], "obj_id": "c" },
+        { "pos": ["1", "2"], "obj_id": "n" }
+      ]
+    },
+    {
+      "trial_id": "002",
+      "level_id": "002",
+      "array_size": "6",
+      "target_id": "c",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "n" },
+        { "pos": ["0", "1"], "obj_id": "p" },
+        { "pos": ["1", "0"], "obj_id": "m" },
+        { "pos": ["1", "1"], "obj_id": "a" },
+        { "pos": ["0", "2"], "obj_id": "c" },
+        { "pos": ["1", "2"], "obj_id": "t" }
+      ]
+    },
+    {
+      "trial_id": "003",
+      "level_id": "002",
+      "array_size": "6",
+      "target_id": "m",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "t" },
+        { "pos": ["0", "1"], "obj_id": "a" },
+        { "pos": ["1", "0"], "obj_id": "c" },
+        { "pos": ["1", "1"], "obj_id": "n" },
+        { "pos": ["0", "2"], "obj_id": "m" },
+        { "pos": ["1", "2"], "obj_id": "p" }
+      ]
+    },
+    {
+      "trial_id": "004",
+      "level_id": "002",
+      "array_size": "6",
+      "target_id": "n",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "p" },
+        { "pos": ["0", "1"], "obj_id": "c" },
+        { "pos": ["1", "0"], "obj_id": "a" },
+        { "pos": ["1", "1"], "obj_id": "t" },
+        { "pos": ["0", "2"], "obj_id": "n" },
+        { "pos": ["1", "2"], "obj_id": "m" }
+      ]
+    },
+    {
+      "trial_id": "005",
+      "level_id": "002",
+      "array_size": "6",
+      "target_id": "t",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "c" },
+        { "pos": ["0", "1"], "obj_id": "m" },
+        { "pos": ["1", "0"], "obj_id": "p" },
+        { "pos": ["1", "1"], "obj_id": "n" },
+        { "pos": ["0", "2"], "obj_id": "a" },
+        { "pos": ["1", "2"], "obj_id": "t" }
+      ]
+    },
+    {
+      "trial_id": "001",
+      "level_id": "003",
+      "array_size": "6",
+      "target_id": "a",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "c" },
+        { "pos": ["0", "1"], "obj_id": "p" },
+        { "pos": ["1", "0"], "obj_id": "n" },
+        { "pos": ["1", "1"], "obj_id": "a" },
+        { "pos": ["0", "2"], "obj_id": "t" },
+        { "pos": ["1", "2"], "obj_id": "m" }
+      ]
+    },
+    {
+      "trial_id": "002",
+      "level_id": "003",
+      "array_size": "6",
+      "target_id": "c",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "t" },
+        { "pos": ["0", "1"], "obj_id": "m" },
+        { "pos": ["1", "0"], "obj_id": "c" },
+        { "pos": ["1", "1"], "obj_id": "a" },
+        { "pos": ["0", "2"], "obj_id": "n" },
+        { "pos": ["1", "2"], "obj_id": "p" }
+      ]
+    },
+    {
+      "trial_id": "003",
+      "level_id": "003",
+      "array_size": "6",
+      "target_id": "m",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "a" },
+        { "pos": ["0", "1"], "obj_id": "n" },
+        { "pos": ["1", "0"], "obj_id": "p" },
+        { "pos": ["1", "1"], "obj_id": "c" },
+        { "pos": ["0", "2"], "obj_id": "m" },
+        { "pos": ["1", "2"], "obj_id": "t" }
+      ]
+    },
+    {
+      "trial_id": "004",
+      "level_id": "003",
+      "array_size": "6",
+      "target_id": "n",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "m" },
+        { "pos": ["0", "1"], "obj_id": "t" },
+        { "pos": ["1", "0"], "obj_id": "a" },
+        { "pos": ["1", "1"], "obj_id": "p" },
+        { "pos": ["0", "2"], "obj_id": "c" },
+        { "pos": ["1", "2"], "obj_id": "n" }
+      ]
+    },
+    {
+      "trial_id": "005",
+      "level_id": "003",
+      "array_size": "6",
+      "target_id": "p",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "n" },
+        { "pos": ["0", "1"], "obj_id": "c" },
+        { "pos": ["1", "0"], "obj_id": "t" },
+        { "pos": ["1", "1"], "obj_id": "m" },
+        { "pos": ["0", "2"], "obj_id": "p" },
+        { "pos": ["1", "2"], "obj_id": "a" }
+      ]
+    },
+    {
+      "trial_id": "001",
+      "level_id": "004",
+      "array_size": "6",
+      "target_id": "bat",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "pan" },
+        { "pos": ["0", "1"], "obj_id": "cat" },
+        { "pos": ["1", "0"], "obj_id": "bat" },
+        { "pos": ["1", "1"], "obj_id": "map" },
+        { "pos": ["0", "2"], "obj_id": "can" },
+        { "pos": ["1", "2"], "obj_id": "mat" }
+      ]
+    },
+    {
+      "trial_id": "002",
+      "level_id": "004",
+      "array_size": "6",
+      "target_id": "cap",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "man" },
+        { "pos": ["0", "1"], "obj_id": "bat" },
+        { "pos": ["1", "0"], "obj_id": "map" },
+        { "pos": ["1", "1"], "obj_id": "cap" },
+        { "pos": ["0", "2"], "obj_id": "cat" },
+        { "pos": ["1", "2"], "obj_id": "pan" }
+      ]
+    },
+    {
+      "trial_id": "003",
+      "level_id": "004",
+      "array_size": "6",
+      "target_id": "cat",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "mat" },
+        { "pos": ["0", "1"], "obj_id": "can" },
+        { "pos": ["1", "0"], "obj_id": "pan" },
+        { "pos": ["1", "1"], "obj_id": "cat" },
+        { "pos": ["0", "2"], "obj_id": "man" },
+        { "pos": ["1", "2"], "obj_id": "cap" }
+      ]
+    },
+    {
+      "trial_id": "004",
+      "level_id": "004",
+      "array_size": "6",
+      "target_id": "map",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "cap" },
+        { "pos": ["0", "1"], "obj_id": "bat" },
+        { "pos": ["1", "0"], "obj_id": "mat" },
+        { "pos": ["1", "1"], "obj_id": "man" },
+        { "pos": ["0", "2"], "obj_id": "map" },
+        { "pos": ["1", "2"], "obj_id": "can" }
+      ]
+    },
+    {
+      "trial_id": "005",
+      "level_id": "004",
+      "array_size": "6",
+      "target_id": "pan",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "cat" },
+        { "pos": ["0", "1"], "obj_id": "map" },
+        { "pos": ["1", "0"], "obj_id": "can" },
+        { "pos": ["1", "1"], "obj_id": "bat" },
+        { "pos": ["0", "2"], "obj_id": "pan" },
+        { "pos": ["1", "2"], "obj_id": "mat" }
+      ]
+    },
+    {
+      "trial_id": "001",
+      "level_id": "005",
+      "array_size": "6",
+      "target_id": "bam",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "nat" },
+        { "pos": ["0", "1"], "obj_id": "bam" },
+        { "pos": ["1", "0"], "obj_id": "cap" },
+        { "pos": ["1", "1"], "obj_id": "pam" },
+        { "pos": ["0", "2"], "obj_id": "man" },
+        { "pos": ["1", "2"], "obj_id": "pat" }
+      ]
+    },
+    {
+      "trial_id": "002",
+      "level_id": "005",
+      "array_size": "6",
+      "target_id": "man",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "pan" },
+        { "pos": ["0", "1"], "obj_id": "nap" },
+        { "pos": ["1", "0"], "obj_id": "man" },
+        { "pos": ["1", "1"], "obj_id": "bat" },
+        { "pos": ["0", "2"], "obj_id": "can" },
+        { "pos": ["1", "2"], "obj_id": "ban" }
+      ]
+    },
+    {
+      "trial_id": "003",
+      "level_id": "005",
+      "array_size": "6",
+      "target_id": "nat",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "cat" },
+        { "pos": ["0", "1"], "obj_id": "map" },
+        { "pos": ["1", "0"], "obj_id": "nat" },
+        { "pos": ["1", "1"], "obj_id": "mat" },
+        { "pos": ["0", "2"], "obj_id": "pam" },
+        { "pos": ["1", "2"], "obj_id": "pat" }
+      ]
+    },
+    {
+      "trial_id": "004",
+      "level_id": "005",
+      "array_size": "6",
+      "target_id": "pan",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "bam" },
+        { "pos": ["0", "1"], "obj_id": "can" },
+        { "pos": ["1", "0"], "obj_id": "ban" },
+        { "pos": ["1", "1"], "obj_id": "pan" },
+        { "pos": ["0", "2"], "obj_id": "nap" },
+        { "pos": ["1", "2"], "obj_id": "cap" }
+      ]
+    },
+    {
+      "trial_id": "005",
+      "level_id": "005",
+      "array_size": "6",
+      "target_id": "pat",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "mat" },
+        { "pos": ["0", "1"], "obj_id": "pam" },
+        { "pos": ["1", "0"], "obj_id": "cat" },
+        { "pos": ["1", "1"], "obj_id": "bat" },
+        { "pos": ["0", "2"], "obj_id": "pat" },
+        { "pos": ["1", "2"], "obj_id": "map" }
+      ]
+    },
+    {
+      "trial_id": "001",
+      "level_id": "006",
+      "array_size": "6",
+      "target_id": "bat",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "map" },
+        { "pos": ["0", "1"], "obj_id": "bat" },
+        { "pos": ["1", "0"], "obj_id": "can" },
+        { "pos": ["1", "1"], "obj_id": "pan" },
+        { "pos": ["0", "2"], "obj_id": "cat" },
+        { "pos": ["1", "2"], "obj_id": "man" }
+      ]
+    },
+    {
+      "trial_id": "002",
+      "level_id": "006",
+      "array_size": "6",
+      "target_id": "can",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "cap" },
+        { "pos": ["0", "1"], "obj_id": "mat" },
+        { "pos": ["1", "0"], "obj_id": "bat" },
+        { "pos": ["1", "1"], "obj_id": "cat" },
+        { "pos": ["0", "2"], "obj_id": "can" },
+        { "pos": ["1", "2"], "obj_id": "pan" }
+      ]
+    },
+    {
+      "trial_id": "003",
+      "level_id": "006",
+      "array_size": "6",
+      "target_id": "cap",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "man" },
+        { "pos": ["0", "1"], "obj_id": "cap" },
+        { "pos": ["1", "0"], "obj_id": "map" },
+        { "pos": ["1", "1"], "obj_id": "mat" },
+        { "pos": ["0", "2"], "obj_id": "bat" },
+        { "pos": ["1", "2"], "obj_id": "cat" }
+      ]
+    },
+    {
+      "trial_id": "004",
+      "level_id": "006",
+      "array_size": "6",
+      "target_id": "map",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "pan" },
+        { "pos": ["0", "1"], "obj_id": "can" },
+        { "pos": ["1", "0"], "obj_id": "cat" },
+        { "pos": ["1", "1"], "obj_id": "man" },
+        { "pos": ["0", "2"], "obj_id": "map" },
+        { "pos": ["1", "2"], "obj_id": "cap" }
+      ]
+    },
+    {
+      "trial_id": "005",
+      "level_id": "006",
+      "array_size": "6",
+      "target_id": "mat",
+      "obj_array": [
+        { "pos": ["0", "0"], "obj_id": "cat" },
+        { "pos": ["0", "1"], "obj_id": "bat" },
+        { "pos": ["1", "0"], "obj_id": "map" },
+        { "pos": ["1", "1"], "obj_id": "mat" },
+        { "pos": ["0", "2"], "obj_id": "pan" },
+        { "pos": ["1", "2"], "obj_id": "can" }
       ]
     }
   ]

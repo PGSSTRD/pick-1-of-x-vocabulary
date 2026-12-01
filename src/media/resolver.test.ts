@@ -14,6 +14,6 @@ describe("media resolution", () => {
 
   it("resolves word audio for the illustrated object pool", () => {
     expect(audioUrl("pan", SET_DEFINITIONS["004"])).toBe("./lang/english/audios/word-pan.mp3");
-    expect(audioUrl("ban", SET_DEFINITIONS["004"])).toBeNull();
+    expect(audioUrl("ban", SET_DEFINITIONS["005"])).toBe("./lang/english/audios/word-ban.mp3");
   });
 });

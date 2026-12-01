@@ -66,6 +66,7 @@ export function Game({ content, language, fingerprint }: GameProps) {
   }, [content, fingerprint, storageLanguage]);
   const [attempt, setAttempt] = useState(initialView.attempt);
   const [status, setStatus] = useState<ViewStatus>(initialView.status);
+  const [guidancePlaying, setGuidancePlaying] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [sessionStarted, setSessionStarted] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -117,6 +118,7 @@ export function Game({ content, language, fingerprint }: GameProps) {
   };
 
   const moveForward = (nextAttempt: Attempt) => {
+    setGuidancePlaying(false);
     setFeedback(null);
     if (!nextAttempt.trials[nextAttempt.answerIndex]) return;
     setAttempt(nextAttempt);
@@ -125,6 +127,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
   };
 
   const finishAttempt = (nextAttempt: Attempt) => {
+    setGuidancePlaying(false);
+    setFeedback(null);
     const durationSeconds = Math.max(0, Math.round((Date.now() - attemptStartedAt.current) / 1000));
     const advanced = passedAttempt(nextAttempt);
     emitEvent("user_sessions_data", {
@@ -139,6 +143,7 @@ export function Game({ content, language, fingerprint }: GameProps) {
     });
     if (!advanced) {
       setAttempt(nextAttempt);
+      setFeedback(null);
       setStatus("retry");
       return;
     }
@@ -158,13 +163,14 @@ export function Game({ content, language, fingerprint }: GameProps) {
     }
     const next = createAttempt(content, attempt.sequenceIndex + 1, 1, browserRandom);
     setAttempt(next);
+    setFeedback(null);
     attemptStartedAt.current = Date.now();
     setStatus("transition");
     persist(next);
   };
 
   const select = (selectedId: string) => {
-    if (status !== "awaiting") return;
+    if (status !== "awaiting" || guidancePlaying) return;
     const currentPresented = attempt.trials[attempt.answerIndex];
     const result = applySelection(attempt, selectedId);
     emitEvent("user_sessions_data", {
@@ -266,7 +272,14 @@ export function Game({ content, language, fingerprint }: GameProps) {
 
       <section className="guidance" aria-labelledby="guidance-heading">
         <h1 id="guidance-heading" ref={headingRef} tabIndex={-1}>Find the matching answer</h1>
-        {guidance.audio && <AudioButton key={guidance.audio} src={guidance.audio} label="Listen to the instruction" />}
+        {guidance.audio && (
+          <AudioButton
+            key={guidance.audio}
+            src={guidance.audio}
+            label="Listen to the instruction"
+            onPlaybackStateChange={setGuidancePlaying}
+          />
+        )}
         {guidance.image && <img className="guidance-image" src={guidance.image} alt={stimulusName(content, guidance.hiddenTarget)} />}
         {guidance.text && <div className="guidance-text" aria-label={`Capital ${guidance.text}`}>{guidance.text}</div>}
       </section>
@@ -288,7 +301,7 @@ export function Game({ content, language, fingerprint }: GameProps) {
               className={classNames}
               key={objectId}
               onClick={() => select(objectId)}
-              disabled={status === "feedback"}
+              disabled={status === "feedback" || guidancePlaying}
               aria-label={choiceName}
             >
               {shouldUsePicture ? (
@@ -308,7 +321,7 @@ export function Game({ content, language, fingerprint }: GameProps) {
             {feedback.correct ? "✓ Correct" : `× Not this one. The answer is ${stimulusName(content, feedback.targetId)}.`}
           </span>
         ) : (
-          "Choose the matching answer."
+          guidancePlaying ? "Listen to the instruction before answering." : "Choose the matching answer."
         )}
       </div>
     </main>

@@ -108,7 +108,10 @@ summary:focus-visible {
 
 .audio-control {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: 6px;
 }
 
 .audio-button,
@@ -136,6 +139,11 @@ summary:focus-visible {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.audio-error {
+  color: var(--incorrect);
+  font-weight: 800;
 }
 
 .primary-button {
