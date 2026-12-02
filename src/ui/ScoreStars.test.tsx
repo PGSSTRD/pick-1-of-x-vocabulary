@@ -48,4 +48,5 @@ describe("ScoreStars", () => {
     expect(container.querySelectorAll(".star-spin")).toHaveLength(5);
     vi.useRealTimers();
   });
+
 });

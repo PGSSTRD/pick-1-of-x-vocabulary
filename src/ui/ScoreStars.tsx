@@ -104,10 +104,12 @@ export function ScoreStars({
           src={index < revealedPositions ? asset : "./assets/icons/star-outline.svg"}
           alt=""
           aria-hidden="true"
-          onAnimationEnd={(event) => {
-            if (event.animationName === "star-celebration" && index === 0) {
-              void playCelebrationSound();
-            }
+          onAnimationStart={(event) => {
+            if (
+              event.animationName !== "star-celebration" ||
+              index !== 0
+            ) return;
+            void playCelebrationSound();
           }}
         />
       ))}
