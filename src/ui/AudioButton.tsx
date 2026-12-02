@@ -29,11 +29,21 @@ export function AudioButton({ src, label, onPlaybackStateChange, autoPlay = fals
     sourceRef.current?.stop();
     try {
       setError(false);
-      setPlaying(true);
-      onPlaybackStateChange?.(true);
       const context = contextRef.current ?? new AudioContext();
       contextRef.current = context;
-      await context.resume();
+      if (automatic) {
+        await Promise.race([
+          context.resume(),
+          new Promise<never>((_, reject) =>
+            window.setTimeout(() => reject(new Error("Autoplay was blocked.")), 250),
+          ),
+        ]);
+      } else {
+        await context.resume();
+      }
+      if (context.state !== "running") {
+        throw new Error("The audio context is not running.");
+      }
       if (!bufferRef.current) {
         const data = await new Promise<ArrayBuffer>((resolve, reject) => {
           const request = new XMLHttpRequest();
@@ -60,6 +70,8 @@ export function AudioButton({ src, label, onPlaybackStateChange, autoPlay = fals
         onPlaybackStateChange?.(false);
       };
       source.start();
+      setPlaying(true);
+      onPlaybackStateChange?.(true);
       setPlayed(true);
     } catch {
       if (requestRef.current !== request) return;

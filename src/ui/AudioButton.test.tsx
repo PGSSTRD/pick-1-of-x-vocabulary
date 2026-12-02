@@ -6,6 +6,7 @@ const stop = vi.fn();
 let decodeShouldFail = false;
 
 class MockAudioContext {
+  state: AudioContextState = "running";
   destination = {};
   resume = vi.fn().mockResolvedValue(undefined);
   decodeAudioData = vi.fn(async () => {
