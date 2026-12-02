@@ -279,6 +279,132 @@
       "license": "ElevenLabs terms applicable at generation time",
       "source": "https://elevenlabs.io/",
       "notes": "AI-generated English word pronunciation."
+    },
+    {
+      "path": "lang/english/audios/great-work-01.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English perfect-set reaction."
+    },
+    {
+      "path": "lang/english/audios/great-work-02.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English perfect-set reaction."
+    },
+    {
+      "path": "lang/english/audios/great-work-03.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English perfect-set reaction."
+    },
+    {
+      "path": "lang/english/audios/great-work-04.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English perfect-set reaction."
+    },
+    {
+      "path": "lang/english/audios/great-work-completing-extatic.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English perfect-game completion reaction."
+    },
+    {
+      "path": "lang/english/audios/great-work-completing-exuberant.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English perfect-game completion reaction."
+    },
+    {
+      "path": "lang/english/audios/great-work-completing-triumphant.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English perfect-game completion reaction."
+    },
+    {
+      "path": "lang/english/audios/great-work-completing-unimpressed.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English non-perfect game completion reaction."
+    },
+    {
+      "path": "lang/english/audios/great-work-unimpressed.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English non-perfect set completion reaction."
+    },
+    {
+      "path": "lang/english/audios/lets-try-that-set-again-01.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English set retry reaction."
+    },
+    {
+      "path": "lang/english/audios/lets-try-that-set-again-02.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English set retry reaction."
+    },
+    {
+      "path": "lang/english/audios/lets-try-that-set-again-03.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English set retry reaction."
+    },
+    {
+      "path": "lang/english/audios/lets-try-that-set-again-04.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English set retry reaction."
+    },
+    {
+      "path": "lang/english/audios/lets-try-that-set-again-let-down.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English repeated-failure retry reaction."
+    },
+    {
+      "path": "lang/english/audios/lets-try-that-set-again-sighs.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English repeated-failure retry reaction."
+    },
+    {
+      "path": "lang/english/audios/lets-try-that-set-again-softly.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English repeated-failure retry reaction."
+    },
+    {
+      "path": "lang/english/audios/lets-try-that-set-again-tired.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated English repeated-failure retry reaction."
+    },
+    {
+      "path": "lang/english/audios/sighs.mp3",
+      "creator": "ElevenLabs",
+      "license": "ElevenLabs terms applicable at generation time",
+      "source": "https://elevenlabs.io/",
+      "notes": "AI-generated sigh for eighth consecutive set failure."
     }
   ]
 }

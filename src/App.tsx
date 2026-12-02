@@ -21,6 +21,15 @@ const ISSUE_EXPLANATIONS: Record<string, string> = {
   "DEV-DATA-13": "Every picture target and choice must have a packaged image.",
   "DEV-DATA-14": "Every audio-guided trial must have a packaged MP3 at its referenced path.",
   "DEV-DATA-15": "Content media paths must be relative and remain inside the packaged application.",
+  "REACTIONS-JSON": "The reactions configuration is not valid JSON.",
+  "REACTIONS-ROOT": "The reactions configuration must contain level and game reaction lists.",
+  "REACTIONS-RULE": "A reaction object is incomplete or malformed.",
+  "REACTIONS-ID": "Each reaction needs a unique non-empty ID.",
+  "REACTIONS-TYPE": "Reaction flags such as success and play_sound must be booleans.",
+  "REACTIONS-SCORE": "A reaction percentage range is invalid.",
+  "REACTIONS-ITERATION": "A reaction iteration range is invalid.",
+  "REACTIONS-FILES": "A reaction's sound filename fields are inconsistent with play_sound.",
+  "REACTIONS-MEDIA": "A configured reaction audio file is missing.",
 };
 
 type AppState =
@@ -44,6 +53,7 @@ export function App() {
         const fingerprint = await contentFingerprint({
           source: result.content.source,
           runtime: result.content.runtime,
+          reactions: result.content.reactions,
         });
         if (active) setState({ status: "ready", content: result.content, fingerprint });
       })

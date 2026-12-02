@@ -16,6 +16,13 @@ import { audioUrl, imageUrl } from "../media/resolver";
 import { emitEvent } from "../reporting/events";
 import { AudioButton } from "./AudioButton";
 import { ScoreStars, cumulativeScorePercentage } from "./ScoreStars";
+import { selectReaction } from "../content/reactions";
+import { playLocalAudio } from "../media/playLocalAudio";
+import {
+  advanceOutcomeCounters,
+  EMPTY_OUTCOME_COUNTERS,
+  type OutcomeCounters,
+} from "../game/persistence";
 
 type ViewStatus = "awaiting" | "feedback" | "transition" | "retry" | "complete";
 
@@ -49,6 +56,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
           status: "awaiting" as ViewStatus,
           cumulativeCorrect: 0,
           cumulativeMaximum: 0,
+          outcomeCounters: EMPTY_OUTCOME_COUNTERS,
+          reactionFile: null,
         };
       }
       if (progress.completed) {
@@ -57,6 +66,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
           status: "complete" as ViewStatus,
           cumulativeCorrect: progress.cumulativeCorrect ?? 0,
           cumulativeMaximum: progress.cumulativeMaximum ?? 0,
+          outcomeCounters: progress.outcomeCounters ?? EMPTY_OUTCOME_COUNTERS,
+          reactionFile: null,
         };
       }
       const attempt = restoreAttempt(content, progress, browserRandom);
@@ -66,6 +77,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
           status: "retry" as ViewStatus,
           cumulativeCorrect: progress.cumulativeCorrect ?? 0,
           cumulativeMaximum: progress.cumulativeMaximum ?? 0,
+          outcomeCounters: progress.outcomeCounters ?? EMPTY_OUTCOME_COUNTERS,
+          reactionFile: null,
         };
         if (attempt.sequenceIndex === content.runtime.sequence.length - 1) {
           return {
@@ -73,6 +86,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
             status: "complete" as ViewStatus,
             cumulativeCorrect: progress.cumulativeCorrect ?? 0,
             cumulativeMaximum: progress.cumulativeMaximum ?? 0,
+            outcomeCounters: progress.outcomeCounters ?? EMPTY_OUTCOME_COUNTERS,
+            reactionFile: null,
           };
         }
         return {
@@ -80,6 +95,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
           status: "transition" as ViewStatus,
           cumulativeCorrect: progress.cumulativeCorrect ?? 0,
           cumulativeMaximum: progress.cumulativeMaximum ?? 0,
+          outcomeCounters: progress.outcomeCounters ?? EMPTY_OUTCOME_COUNTERS,
+          reactionFile: null,
         };
       }
       return {
@@ -87,6 +104,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
         status: "awaiting" as ViewStatus,
         cumulativeCorrect: progress.cumulativeCorrect ?? 0,
         cumulativeMaximum: progress.cumulativeMaximum ?? 0,
+        outcomeCounters: progress.outcomeCounters ?? EMPTY_OUTCOME_COUNTERS,
+        reactionFile: null,
       };
     } catch {
       return {
@@ -94,6 +113,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
         status: "awaiting" as ViewStatus,
         cumulativeCorrect: 0,
         cumulativeMaximum: 0,
+        outcomeCounters: EMPTY_OUTCOME_COUNTERS,
+        reactionFile: null,
       };
     }
   }, [content, fingerprint, storageLanguage]);
@@ -101,6 +122,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
   const [status, setStatus] = useState<ViewStatus>(initialView.status);
   const [cumulativeCorrect, setCumulativeCorrect] = useState(initialView.cumulativeCorrect);
   const [cumulativeMaximum, setCumulativeMaximum] = useState(initialView.cumulativeMaximum);
+  const [outcomeCounters, setOutcomeCounters] = useState<OutcomeCounters>(initialView.outcomeCounters);
+  const [reactionFile, setReactionFile] = useState<string | null>(initialView.reactionFile);
   const [guidancePlaying, setGuidancePlaying] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [transitionPercentage, setTransitionPercentage] = useState(0);
@@ -109,6 +132,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
   const feedbackTimer = useRef<number | null>(null);
   const attemptStartedAt = useRef(Date.now());
   const sessionStartedAt = useRef(Date.now());
+  const playedReactionRef = useRef<string | null>(null);
+  const stopReactionRef = useRef<(() => void) | null>(null);
 
   const entry = content.runtime.sequence[attempt.sequenceIndex];
   const definition = SET_DEFINITIONS[entry.setId];
@@ -145,13 +170,36 @@ export function Game({ content, language, fingerprint }: GameProps) {
     if (feedbackTimer.current !== null) window.clearTimeout(feedbackTimer.current);
   }, []);
 
+  useEffect(() => {
+    if (!reactionFile || playedReactionRef.current === `${status}:${reactionFile}`) return;
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      playedReactionRef.current = `${status}:${reactionFile}`;
+      try {
+        const playback = await playLocalAudio(`./lang/${language}/audios/${reactionFile}`);
+        if (cancelled) playback.stop();
+        else stopReactionRef.current = playback.stop;
+      } catch {
+        stopReactionRef.current = null;
+      }
+    }, 100);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      stopReactionRef.current?.();
+      stopReactionRef.current = null;
+    };
+  }, [language, reactionFile, status]);
+
   const persist = (
     nextAttempt: Attempt,
     correct = cumulativeCorrect,
     maximum = cumulativeMaximum,
+    counters = outcomeCounters,
+    file = reactionFile,
   ) => {
     try {
-      saveProgress(storageLanguage, fingerprint, nextAttempt, correct, maximum);
+      saveProgress(storageLanguage, fingerprint, nextAttempt, correct, maximum, counters, file);
     } catch {
       // Storage denial leaves gameplay in memory.
     }
@@ -171,6 +219,21 @@ export function Game({ content, language, fingerprint }: GameProps) {
     setFeedback(null);
     const durationSeconds = Math.max(0, Math.round((Date.now() - attemptStartedAt.current) / 1000));
     const advanced = passedAttempt(nextAttempt);
+    const percentage = Math.floor((nextAttempt.correctCount / nextAttempt.trials.length) * 100);
+    const nextSetCounters = advanceOutcomeCounters(outcomeCounters, "set", advanced);
+    const setReaction = content.reactions
+      ? selectReaction(
+          content.reactions,
+          "levels",
+          percentage,
+          advanced,
+          advanced ? nextSetCounters.successes_set : nextSetCounters.failures_set,
+          browserRandom,
+        )
+      : null;
+    if (setReaction && !setReaction.filename) playedReactionRef.current = null;
+    setOutcomeCounters(nextSetCounters);
+    setReactionFile(setReaction?.filename ?? null);
     emitEvent("user_sessions_data", {
       type: "set_attempt_completed",
       lang: language,
@@ -185,6 +248,7 @@ export function Game({ content, language, fingerprint }: GameProps) {
       setAttempt(nextAttempt);
       setFeedback(null);
       setStatus("retry");
+      persist(nextAttempt, cumulativeCorrect, cumulativeMaximum, nextSetCounters, setReaction?.filename ?? null);
       return;
     }
     const nextCumulativeCorrect = cumulativeCorrect + nextAttempt.correctCount;
@@ -192,6 +256,21 @@ export function Game({ content, language, fingerprint }: GameProps) {
     setCumulativeCorrect(nextCumulativeCorrect);
     setCumulativeMaximum(nextCumulativeMaximum);
     if (attempt.sequenceIndex === content.runtime.sequence.length - 1) {
+      const gamePercentage = cumulativeScorePercentage(nextCumulativeCorrect, nextCumulativeMaximum);
+      const gameSucceeded = gamePercentage >= 80;
+      const finalCounters = advanceOutcomeCounters(nextSetCounters, "game", gameSucceeded);
+      const gameReaction = content.reactions
+        ? selectReaction(
+            content.reactions,
+            "game",
+            gamePercentage,
+            gameSucceeded,
+            gameSucceeded ? finalCounters.successes_game : finalCounters.failures_game,
+            browserRandom,
+          )
+        : null;
+      setOutcomeCounters(finalCounters);
+      setReactionFile(gameReaction?.filename ?? null);
       emitEvent("user_sessions_data", {
         type: "session_completed",
         lang: language,
@@ -204,6 +283,8 @@ export function Game({ content, language, fingerprint }: GameProps) {
           nextAttempt,
           nextCumulativeCorrect,
           nextCumulativeMaximum,
+          finalCounters,
+          gameReaction?.filename ?? null,
         );
       } catch {
         // Completion remains visible for the current session.
@@ -217,7 +298,7 @@ export function Game({ content, language, fingerprint }: GameProps) {
     setFeedback(null);
     attemptStartedAt.current = Date.now();
     setStatus("transition");
-    persist(next, nextCumulativeCorrect, nextCumulativeMaximum);
+    persist(next, nextCumulativeCorrect, nextCumulativeMaximum, nextSetCounters, setReaction?.filename ?? null);
   };
 
   const select = (selectedId: string) => {
@@ -251,12 +332,16 @@ export function Game({ content, language, fingerprint }: GameProps) {
   };
 
   const retry = () => {
+    stopReactionRef.current?.();
+    stopReactionRef.current = null;
     const next = retryAttempt(content, attempt, browserRandom);
     setFeedback(null);
     setAttempt(next);
     setStatus("awaiting");
+    setReactionFile(null);
     attemptStartedAt.current = Date.now();
-    persist(next);
+    playedReactionRef.current = null;
+    persist(next, cumulativeCorrect, cumulativeMaximum, outcomeCounters, null);
   };
 
   const restart = () => {
@@ -268,12 +353,14 @@ export function Game({ content, language, fingerprint }: GameProps) {
     const next = createAttempt(content, 0, 1, browserRandom);
     setCumulativeCorrect(0);
     setCumulativeMaximum(0);
+    setOutcomeCounters(EMPTY_OUTCOME_COUNTERS);
+    setReactionFile(null);
     setAttempt(next);
     setFeedback(null);
     setStatus("awaiting");
     attemptStartedAt.current = Date.now();
     sessionStartedAt.current = Date.now();
-    persist(next, 0, 0);
+    persist(next, 0, 0, EMPTY_OUTCOME_COUNTERS, null);
   };
 
   if (status === "complete") {
@@ -312,7 +399,19 @@ export function Game({ content, language, fingerprint }: GameProps) {
         <h1 ref={headingRef} tabIndex={-1}>Great work</h1>
         <p>Continuing to Set {Number(nextEntry.setId)} ({nextEntry.pass === "easy" ? "Practice" : "Challenge"}).</p>
         <div className="transition-actions">
-          <button type="button" className="primary-button" onClick={() => setStatus("awaiting")}>Continue</button>
+          <button
+            type="button"
+            className="primary-button"
+            onClick={() => {
+              stopReactionRef.current?.();
+              stopReactionRef.current = null;
+              setReactionFile(null);
+              playedReactionRef.current = null;
+              setStatus("awaiting");
+            }}
+          >
+            Continue
+          </button>
           <ScoreStars percentage={transitionPercentage} />
         </div>
       </main>

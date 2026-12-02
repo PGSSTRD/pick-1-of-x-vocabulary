@@ -1,6 +1,32 @@
 import type { Attempt } from "./progression";
 const PREFIX = "pick-1-of-x:v1:";
 
+export interface OutcomeCounters {
+  successes_set: number;
+  failures_set: number;
+  successes_game: number;
+  failures_game: number;
+}
+
+export const EMPTY_OUTCOME_COUNTERS: OutcomeCounters = {
+  successes_set: 0,
+  failures_set: 0,
+  successes_game: 0,
+  failures_game: 0,
+};
+
+export function advanceOutcomeCounters(
+  counters: OutcomeCounters,
+  scope: "set" | "game",
+  success: boolean,
+): OutcomeCounters {
+  const successKey = `successes_${scope}` as const;
+  const failureKey = `failures_${scope}` as const;
+  return success
+    ? { ...counters, [successKey]: counters[successKey] + 1, [failureKey]: 0 }
+    : { ...counters, [successKey]: 0, [failureKey]: counters[failureKey] + 1 };
+}
+
 export interface SavedProgress {
   schemaVersion: 1;
   contentFingerprint: string;
@@ -13,6 +39,8 @@ export interface SavedProgress {
   completed: boolean;
   cumulativeCorrect?: number;
   cumulativeMaximum?: number;
+  outcomeCounters?: OutcomeCounters;
+  reactionFile?: string | null;
 }
 
 export function progressKey(language: string): string {
@@ -25,6 +53,8 @@ export function saveProgress(
   attempt: Attempt,
   cumulativeCorrect = 0,
   cumulativeMaximum = 0,
+  outcomeCounters: OutcomeCounters = EMPTY_OUTCOME_COUNTERS,
+  reactionFile: string | null = null,
 ): void {
   const value: SavedProgress = {
     schemaVersion: 1,
@@ -38,6 +68,8 @@ export function saveProgress(
     completed: false,
     cumulativeCorrect,
     cumulativeMaximum,
+    outcomeCounters,
+    reactionFile,
   };
   localStorage.setItem(progressKey(language), JSON.stringify(value));
 }
@@ -89,6 +121,8 @@ export function saveCompletion(
   attempt: Attempt,
   cumulativeCorrect: number,
   cumulativeMaximum: number,
+  outcomeCounters: OutcomeCounters,
+  reactionFile: string | null,
 ): void {
   const saved: SavedProgress = {
     schemaVersion: 1,
@@ -102,6 +136,8 @@ export function saveCompletion(
     completed: true,
     cumulativeCorrect,
     cumulativeMaximum,
+    outcomeCounters,
+    reactionFile,
   };
   localStorage.setItem(progressKey(language), JSON.stringify(saved));
 }

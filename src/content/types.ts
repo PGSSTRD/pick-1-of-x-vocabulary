@@ -57,6 +57,7 @@ export interface Content {
     sequence: Array<{ setId: SetId; pass: Pass }>;
     choiceCounts: Record<Pass, number[]>;
   };
+  reactions?: import("./reactions").ReactionConfig;
 }
 
 export interface ContentIssue {

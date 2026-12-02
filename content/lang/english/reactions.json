@@ -1,0 +1,133 @@
+{
+    "levels": [
+        {
+            "id": "failure_set_01",
+            "success": false,
+            "percentage_low": 0,
+            "percentage_high": 79,
+            "play_sound": true,
+            "iteration_start": 1,
+            "iteration_stop": 3,
+            "name": "lets-try-that-set-again",
+            "filetype": "mp3",
+            "random_pool": true,
+            "suffixes": [
+                "-01",
+                "-02",
+                "-03",
+                "-04"
+            ]
+        },
+        {
+            "id": "failure_set_02",
+            "success": false,
+            "percentage_low": 0,
+            "percentage_high": 79,
+            "play_sound": true,
+            "iteration_start": 4,
+            "iteration_stop": 7,
+            "name": "lets-try-that-set-again",
+            "filetype": "mp3",
+            "random_pool": false,
+            "suffixes": [
+                "-let-down",
+                "-sighs",
+                "-tired",
+                "-softly"
+            ]
+        },
+        {
+            "id": "failure_set_03",
+            "success": false,
+            "percentage_low": 0,
+            "percentage_high": 79,
+            "play_sound": true,
+            "iteration_start": 8,
+            "iteration_stop": 8,
+            "name": "sighs",
+            "filetype": "mp3",
+            "random_pool": false,
+            "suffixes": [
+            ]
+        },
+        {
+            "id": "failure_set_04",
+            "success": false,
+            "percentage_low": 0,
+            "percentage_high": 79,
+            "play_sound": false,
+            "iteration_start": 9,
+            "iteration_stop": null,
+            "name": null,
+            "filetype": null,
+            "random_pool": false,
+            "suffixes": [
+            ]
+        },
+        {
+            "id": "success_set_01",
+            "success": true,
+            "percentage_low": 80,
+            "percentage_high": 99,
+            "play_sound": true,
+            "iteration_start": null,
+            "iteration_stop": null,
+            "name": "great-work-unimpressed",
+            "filetype": "mp3",
+            "random_pool": false,
+            "suffixes": [
+            ]
+        },
+        {
+            "id": "success_set_02",
+            "success": true,
+            "percentage_low": 100,
+            "percentage_high": 100,
+            "play_sound": true,
+            "iteration_start": null,
+            "iteration_stop": null,
+            "name": "great-work",
+            "filetype": "mp3",
+            "random_pool": true,
+            "suffixes": [
+                "-01",
+                "-02",
+                "-03",
+                "-04"
+            ]
+        }
+    ],
+    "game": [
+        {
+            "id": "success_game_01",
+            "success": true,
+            "percentage_low": 80,
+            "percentage_high": 99,
+            "play_sound": true,
+            "iteration_start": null,
+            "iteration_stop": null,
+            "name": "great-work-completing-unimpressed",
+            "filetype": "mp3",
+            "random_pool": false,
+            "suffixes": [
+            ]
+        },
+        {
+            "id": "success_game_02",
+            "success": true,
+            "percentage_low": 100,
+            "percentage_high": 100,
+            "play_sound": true,
+            "iteration_start": null,
+            "iteration_stop": null,
+            "name": "great-work-completing",
+            "filetype": "mp3",
+            "random_pool": true,
+            "suffixes": [
+                "-extatic",
+                "-triumphant",
+                "-exuberant"
+            ]
+        }
+    ]
+}
