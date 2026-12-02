@@ -85,6 +85,13 @@
       "notes": "Original five-point outlined star icon with a golden left half, white right half, and transparent surroundings."
     },
     {
+      "path": "assets/icons/map-tile-icon.png",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "Derived from assets/images/map.svg",
+      "notes": "512 by 512 true PNG tile icon. Rounded outer black border added; transparent surroundings preserved. Country geometry attribution is inherited from map.svg."
+    },
+    {
       "path": "assets/audios/celebration-ta-da.mp3",
       "creator": "Project contributors",
       "license": "CC0-1.0",
