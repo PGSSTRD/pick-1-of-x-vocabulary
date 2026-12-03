@@ -23,6 +23,13 @@ body {
   min-width: 320px;
   min-height: 100vh;
   min-height: 100dvh;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 
 button,
@@ -308,6 +315,10 @@ summary:focus-visible {
   font-size: clamp(2rem, 7vw, 3.5rem);
 }
 
+.state-page h1:focus {
+  outline: none;
+}
+
 .state-page p {
   max-width: 60ch;
   font-size: 1.2rem;
@@ -319,6 +330,8 @@ summary:focus-visible {
   display: grid;
   gap: 10px;
   padding-left: 28px;
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 .validation-summary {

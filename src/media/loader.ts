@@ -1,20 +1,7 @@
 import { SET_DEFINITIONS } from "../content/sets";
 import type { Content, ContentIssue } from "../content/types";
 import { audioUrl, imageUrl } from "./resolver";
-
-function loadLocalBinary(url: string): Promise<ArrayBuffer> {
-  return new Promise((resolve, reject) => {
-    const request = new XMLHttpRequest();
-    request.open("GET", url, true);
-    request.responseType = "arraybuffer";
-    request.onload = () => {
-      if (request.status === 0 || request.status === 200) resolve(request.response);
-      else reject(new Error(`Could not load ${url} (status ${request.status}).`));
-    };
-    request.onerror = () => reject(new Error(`Could not load ${url}.`));
-    request.send();
-  });
-}
+import { loadLocalArrayBufferWithRetry } from "../content/binary-loader";
 
 export async function validateAndPreloadMedia(content: Content): Promise<ContentIssue[]> {
   const required = new Map<string, string>();
@@ -55,7 +42,7 @@ export async function validateAndPreloadMedia(content: Content): Promise<Content
 
   const results = await Promise.allSettled(
     [...required.keys()].map(async (url) => {
-      await loadLocalBinary(url);
+      await loadLocalArrayBufferWithRetry(url);
       return url;
     }),
   );
